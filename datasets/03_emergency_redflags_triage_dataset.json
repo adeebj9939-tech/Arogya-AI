@@ -1,0 +1,104 @@
+{
+  "datasetMetadata": {
+    "featureId": "03_emergency_redflags",
+    "featureName": "Emergency Red-Flag Detection & Automated Crash Cart / 108 Dispatch",
+    "version": "3.0.0",
+    "triageStandard": "Manchester Triage System (MTS) & Emergency Severity Index (ESI Level 1-5)",
+    "description": "Critical clinical syndrome definitions, algorithmic escalation rules, audio alarm triggers, and automated emergency telemetry dispatched to casualty departments."
+  },
+  "emergencySyndromes": [
+    {
+      "syndromeId": "RED-FLAG-ACS-STEMI",
+      "syndromeName": "Acute Coronary Syndrome (Suspected STEMI / Acute MI)",
+      "esiLevel": 1,
+      "triageColor": "RED_CRITICAL",
+      "triggerCriteria": {
+        "symptoms": ["Substernal crushing chest pain", "Radiation to left arm/jaw", "Cold diaphoresis", "Dyspnea on minimal exertion"],
+        "vitalSignsThresholds": {
+          "heartRateBpm": { "min": 45, "max": 130 },
+          "systolicBpMmHg": { "min": 85, "max": 210 },
+          "spo2Percent": { "criticalBelow": 92 }
+        }
+      },
+      "immediateInterventions": [
+        "Immediate 12-Lead ECG within 10 minutes",
+        "Stat Aspirin 300mg chewed + Clopidogrel 300mg loading dose (pending doctor signoff)",
+        "Sublingual Sorbitrate (if SBP > 100 mmHg and no PDE5 inhibitors)",
+        "Supplemental Oxygen if SpO2 < 94%",
+        "Code RED Alert triggered on Kiosk & Nursing Station Beacon"
+      ],
+      "ambulanceDispatchProtocol": {
+        "service": "108 Advanced Life Support (ALS) Ambulance",
+        "gpsTelemetryPayload": {
+          "patientCondition": "CRITICAL_ACS",
+          "defibrillatorRequired": true,
+          "cardiacMonitorRequired": true
+        }
+      }
+    },
+    {
+      "syndromeId": "RED-FLAG-ACUTE-STROKE",
+      "syndromeName": "Acute Ischemic / Hemorrhagic Stroke (FAST Protocol)",
+      "esiLevel": 1,
+      "triageColor": "RED_CRITICAL",
+      "triggerCriteria": {
+        "symptoms": [
+          "Facial droop / Asymmetric smile",
+          "Arm drift / Sudden unilateral hemiparesis",
+          "Slurred speech / Dysphasia / Expressive aphasia",
+          "Sudden thunderclap headache with loss of consciousness"
+        ],
+        "therapeuticWindow": "Within 4.5 hours for IV Thrombolysis (rtPA)"
+      },
+      "immediateInterventions": [
+        "STAT Non-Contrast CT Brain / CT Angiography activation",
+        "Check capillary blood glucose (exclude severe hypoglycemia mimicking stroke)",
+        "Maintain Head of Bed at 30 degrees",
+        "NPO (Nothing by Mouth) due to aspiration risk"
+      ],
+      "ambulanceDispatchProtocol": {
+        "service": "108 Stroke-Ready Comprehensive Hospital Routing",
+        "gpsTelemetryPayload": {
+          "strokeOnsetTimeRecorded": true,
+          "ctScannerAlertSent": true
+        }
+      }
+    },
+    {
+      "syndromeId": "RED-FLAG-SEPTIC-SHOCK",
+      "syndromeName": "Severe Sepsis & Septic Shock (qSOFA Criteria)",
+      "esiLevel": 2,
+      "triageColor": "ORANGE_EMERGENT",
+      "triggerCriteria": {
+        "qSofaScore": 2,
+        "parameters": [
+          "Respiratory Rate >= 22 breaths/min",
+          "Altered mental status (GCS < 15)",
+          "Systolic Blood Pressure <= 100 mmHg"
+        ],
+        "associatedFindings": ["High spiking fever > 102°F or hypothermia < 96°F", "Oliguria", "Mottled cold peripheries"]
+      },
+      "immediateInterventions": [
+        "STAT Blood Cultures x 2 prior to broad-spectrum IV antibiotics",
+        "Lactate measurement within 1 hour",
+        "30 mL/kg IV Crystalloid fluid bolus for hypotension or lactate >= 4 mmol/L",
+        "Vasopressor support (Norepinephrine) if fluid refractory"
+      ]
+    },
+    {
+      "syndromeId": "RED-FLAG-ANAPHYLAXIS",
+      "syndromeName": "Acute Severe Anaphylactic Shock",
+      "esiLevel": 1,
+      "triageColor": "RED_CRITICAL",
+      "triggerCriteria": {
+        "symptoms": ["Laryngeal edema / Stridor", "Generalized urticaria / Angioedema", "Bronchospasm / Wheezing", "Cardiovascular collapse"]
+      },
+      "immediateInterventions": [
+        "Intramuscular Epinephrine / Adrenaline (1:1000) 0.5 mg anterolateral thigh STAT",
+        "High-flow 100% Oxygen",
+        "IV Hydrocortisone 200mg + IV Chlorpheniramine 10mg",
+        "Rapid IV Normal Saline bolus"
+      ]
+    }
+  ]
+}

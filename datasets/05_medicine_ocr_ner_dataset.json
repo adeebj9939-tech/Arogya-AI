@@ -1,0 +1,97 @@
+{
+  "datasetMetadata": {
+    "featureId": "05_medical_ocr_ner",
+    "featureName": "Medicine OCR & Clinical Named Entity Recognition (NER)",
+    "version": "2.8.0",
+    "rxVocabularyStandard": "RxNorm, WHO ATC (Anatomical Therapeutic Chemical) & Indian National Formulary",
+    "description": "Prescription and medicine packaging OCR transcription dataset with NER tags (Drug Name, Strength, Dosage Form, Frequency, Route, Duration), active salt verification, drug-drug interaction matrix, and patient safety contraindication alerts."
+  },
+  "samplePrescriptions": [
+    {
+      "prescriptionId": "RX-PAT-90821-CARDIAC",
+      "patientName": "Rajesh Kumar Verma",
+      "prescribingDoctor": "Dr. A. K. Banerjee (MD Cardiology, PMCH)",
+      "datePrescribed": "2026-08-15",
+      "ocrRawText": "Rx\n1. Tab. Telmisartan 40 mg - 1 tab OD (Morning before food) x 30 days\n2. Tab. Metformin 500 mg PR - 1 tab BD (After lunch & dinner) x 30 days\n3. Tab. Atorvastatin 20 mg - 1 tab HS (Night) x 30 days\n4. Tab. Ecospirin 75 mg - 1 tab OD (After breakfast) x 30 days\nAdv: Low salt diet, regular BP/FBS monitoring.",
+      "extractedEntities": [
+        {
+          "entityId": "MED-001",
+          "brandName": "Telmisartan",
+          "genericSalt": "Telmisartan",
+          "atcCode": "C09CA07",
+          "strength": "40 mg",
+          "dosageForm": "Tablet",
+          "route": "Oral",
+          "frequency": "OD (Once Daily)",
+          "timing": "Morning before breakfast",
+          "duration": "30 days",
+          "therapeuticClass": "Angiotensin II Receptor Antagonist (Antihypertensive)",
+          "confidenceScore": 0.98
+        },
+        {
+          "entityId": "MED-002",
+          "brandName": "Metformin PR",
+          "genericSalt": "Metformin Hydrochloride (Prolonged Release)",
+          "atcCode": "A10BA02",
+          "strength": "500 mg",
+          "dosageForm": "PR Tablet",
+          "route": "Oral",
+          "frequency": "BD (Twice Daily)",
+          "timing": "After meals",
+          "duration": "30 days",
+          "therapeuticClass": "Biguanide Antidiabetic",
+          "confidenceScore": 0.97
+        },
+        {
+          "entityId": "MED-003",
+          "brandName": "Atorvastatin",
+          "genericSalt": "Atorvastatin Calcium",
+          "atcCode": "C10AA05",
+          "strength": "20 mg",
+          "dosageForm": "Film-coated Tablet",
+          "route": "Oral",
+          "frequency": "HS (Bedtime)",
+          "timing": "Night",
+          "duration": "30 days",
+          "therapeuticClass": "HMG-CoA Reductase Inhibitor (Statin / Lipid-lowering)",
+          "confidenceScore": 0.99
+        },
+        {
+          "entityId": "MED-004",
+          "brandName": "Ecospirin",
+          "genericSalt": "Acetylsalicylic Acid (Enteric Coated)",
+          "atcCode": "B01AC06",
+          "strength": "75 mg",
+          "dosageForm": "Enteric-coated Tablet",
+          "route": "Oral",
+          "frequency": "OD (Once Daily)",
+          "timing": "Post-breakfast",
+          "duration": "30 days",
+          "therapeuticClass": "Antiplatelet Agent",
+          "confidenceScore": 0.99
+        }
+      ],
+      "drugDrugInteractions": [
+        {
+          "drugA": "Telmisartan 40mg",
+          "drugB": "Ecospirin 75mg",
+          "severity": "MODERATE",
+          "interactionMechanism": "Concomitant use of NSAIDs/Aspirin with ARBs may attenuate the antihypertensive effect and increase the risk of worsening renal function. Enteric-coated low-dose aspirin is clinically acceptable with renal function monitoring.",
+          "clinicalAction": "Advise periodic serum creatinine and eGFR testing."
+        }
+      ],
+      "contraindicationFlags": [
+        {
+          "drug": "Telmisartan",
+          "condition": "Pregnancy / Renal Artery Stenosis",
+          "status": "CLEARED"
+        },
+        {
+          "drug": "Metformin",
+          "condition": "Severe Chronic Kidney Disease (eGFR < 30 mL/min)",
+          "status": "CAUTION_MONITOR_EGFR"
+        }
+      ]
+    }
+  ]
+}

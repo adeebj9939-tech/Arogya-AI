@@ -1,0 +1,61 @@
+{
+  "datasetMetadata": {
+    "featureId": "06_chronological_timeline",
+    "featureName": "Chronological Medical Timeline & Longitudinal Trajectory",
+    "version": "2.2.0",
+    "timelineSchema": "FHIR CarePlan & ClinicalImpression Longitudinal Progression",
+    "description": "Chronologically ordered patient health events spanning inpatient admissions, outpatient consultations, diagnostic lab curves (HbA1c, Lipid profile), prescription modifications, and surgical records."
+  },
+  "patientTimelines": [
+    {
+      "patientId": "PAT-90821",
+      "patientName": "Rajesh Kumar Verma",
+      "baselineDemographics": { "age": 52, "gender": "Male", "abhaAddress": "rajesh.verma@abdm" },
+      "events": [
+        {
+          "eventId": "EVT-2024-03-12",
+          "date": "2024-03-12",
+          "category": "DIAGNOSIS_OUTPATIENT",
+          "facility": "Primary Health Centre, Kankarbagh",
+          "clinician": "Dr. P. Sinha (MBBS)",
+          "title": "Essential Hypertension & Pre-Diabetes Identified",
+          "clinicalNotes": "Patient presented with intermittent occipital headache. Casual BP measured 158/96 mmHg on two separate visits. Fasting blood sugar 118 mg/dL.",
+          "vitalsSnapshot": { "bp": "158/96 mmHg", "pulse": 82, "bmi": 27.4 },
+          "prescriptions": ["Telmisartan 40mg OD", "Lifestyle modifications & dietary salt restriction"]
+        },
+        {
+          "eventId": "EVT-2025-01-20",
+          "date": "2025-01-20",
+          "category": "LAB_REPORT",
+          "facility": "Patna Medical College Hospital Central Lab",
+          "clinician": "Dr. K. Narayan (Pathology)",
+          "title": "Comprehensive Diabetic & Lipid Profile Evaluation",
+          "clinicalNotes": "HbA1c elevated at 7.8%. Total Cholesterol 232 mg/dL, LDL 148 mg/dL, Triglycerides 210 mg/dL. Serum Creatinine normal at 0.9 mg/dL.",
+          "vitalsSnapshot": { "bp": "138/88 mmHg", "pulse": 76, "bmi": 27.8 },
+          "prescriptions": ["Added Metformin 500mg BD", "Added Atorvastatin 10mg HS", "Telmisartan 40mg continued"]
+        },
+        {
+          "eventId": "EVT-2025-11-04",
+          "date": "2025-11-04",
+          "category": "SURGICAL_PROCEDURE",
+          "facility": "Indira Gandhi Institute of Medical Sciences (IGIMS), Patna",
+          "clinician": "Dr. V. K. Singh (MS Gen Surgery)",
+          "title": "Elective Laparoscopic Cholecystectomy",
+          "clinicalNotes": "Symptomatic cholelithiasis with multiple gallstones. Uncomplicated laparoscopic procedure under general anesthesia. Discharged on post-op Day 2 in stable condition.",
+          "vitalsSnapshot": { "bp": "128/82 mmHg", "pulse": 74, "spo2": 99 }
+        },
+        {
+          "eventId": "EVT-2026-08-22",
+          "date": "2026-08-22",
+          "category": "KIOSK_TRIAGE_PRESENTATION",
+          "facility": "Arogya AI Smart Kiosk - Terminal #01 (PMCH Emergency Outpost)",
+          "clinician": "AI Automated Clinical Triage Engine (Validated by Duty CMO)",
+          "title": "Substernal Chest Burning & Acute Exertional Dyspnea",
+          "clinicalNotes": "Patient walked into rural kiosk reporting 2-day worsening retrosternal tightness with exertion, cold diaphoresis, and sleep deprivation.",
+          "vitalsSnapshot": { "bp": "162/98 mmHg", "pulse": 94, "spo2": 96, "bloodSugar": "164 mg/dL" },
+          "triageDecision": "ESI Level 2 (Emergent Cardiac Protocol Initiated)"
+        }
+      ]
+    }
+  ]
+}

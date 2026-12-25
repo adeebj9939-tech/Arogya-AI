@@ -1,0 +1,89 @@
+{
+  "catalogTitle": "Arogya AI Kiosk - 9 Core Clinical Datasets Index",
+  "version": "3.0.0",
+  "publishedDate": "2026-08-23",
+  "regulatoryCompliance": ["ABDM Health Data Management Policy", "DPDPA 2023", "HL7 FHIR R4", "ISO/IEC 27001"],
+  "datasets": [
+    {
+      "index": 1,
+      "id": "01_multimodal_dual_input",
+      "name": "Multimodal Dual-Input & Speech Acoustic Corpus",
+      "fileName": "01_multimodal_dual_input_dataset.json",
+      "path": "/datasets/01_multimodal_dual_input_dataset.json",
+      "category": "Clinical Triage & Voice AI",
+      "description": "Tactile 2D anatomical coordinate mapping with multi-dialect Indian phonetic acoustic corpus in 18 languages."
+    },
+    {
+      "index": 2,
+      "id": "02_adaptive_clinical_questions",
+      "name": "Adaptive Clinical Questioning (SOCRATES Framework)",
+      "fileName": "02_adaptive_clinical_questions_dataset.json",
+      "path": "/datasets/02_adaptive_clinical_questions_dataset.json",
+      "category": "Clinical Decision Support",
+      "description": "Dynamic clinical inquiry branching trees optimizing physician diagnostic time via automated medical history taking."
+    },
+    {
+      "index": 3,
+      "id": "03_emergency_redflags",
+      "name": "Emergency Red-Flag Detection & 108 Dispatch Protocols",
+      "fileName": "03_emergency_redflags_triage_dataset.json",
+      "path": "/datasets/03_emergency_redflags_triage_dataset.json",
+      "category": "Critical Care & Triage",
+      "description": "Level-1 triage syndromes (STEMI, Acute Stroke, Septic Shock, Anaphylaxis) with real-time audio beacon alarms and GPS ambulance dispatch."
+    },
+    {
+      "index": 4,
+      "id": "04_ayush_integrative_diagnostics",
+      "name": "Dedicated AYUSH Integrative Diagnostics & Ashtavidha Pariksha",
+      "fileName": "04_ayush_integrative_diagnostics_dataset.json",
+      "path": "/datasets/04_ayush_integrative_diagnostics_dataset.json",
+      "category": "Integrative Medicine & AYUSH",
+      "description": "8-fold Ayurvedic assessment (Nadi, Jihwa, Mutra, Mala, Shabda, Sparsha, Drik, Aakriti), Prakriti evaluation, and Pathya-Apathya formulations."
+    },
+    {
+      "index": 5,
+      "id": "05_medical_ocr_ner",
+      "name": "Medicine OCR & Clinical Named Entity Recognition (NER)",
+      "fileName": "05_medicine_ocr_ner_dataset.json",
+      "path": "/datasets/05_medicine_ocr_ner_dataset.json",
+      "category": "Computer Vision & Pharmacy AI",
+      "description": "Vision OCR pipeline extracting drug names, dosage schedules, salt formulations, and flagging drug-drug contraindications."
+    },
+    {
+      "index": 6,
+      "id": "06_chronological_timeline",
+      "name": "Chronological Medical Timeline & Longitudinal Trajectory",
+      "fileName": "06_chronological_medical_timeline_dataset.json",
+      "path": "/datasets/06_chronological_medical_timeline_dataset.json",
+      "category": "EHR & Longitudinal Health",
+      "description": "Multi-year health event chronology incorporating hospital admissions, surgical procedures, vital sign trajectories, and lab curves."
+    },
+    {
+      "index": 7,
+      "id": "07_physician_summary_sbar",
+      "name": "Physician-Ready 15-Second SBAR Handover & SOAP Summaries",
+      "fileName": "07_physician_sbar_summary_dataset.json",
+      "path": "/datasets/07_physician_sbar_summary_dataset.json",
+      "category": "Clinical Handover & Decision Support",
+      "description": "High-density SBAR summaries with differential diagnostic probability bars, SOAP charting notes, and verifiable QR printout slips."
+    },
+    {
+      "index": 8,
+      "id": "08_abdm_fhir_interoperability",
+      "name": "ABDM & HL7 FHIR R4 Compliant Clinical Bundles",
+      "fileName": "08_abdm_hl7_fhir_r4_bundles_dataset.json",
+      "path": "/datasets/08_abdm_hl7_fhir_r4_bundles_dataset.json",
+      "category": "National Health Gateway & Interoperability",
+      "description": "Full HL7 FHIR R4 clinical documents integrating Composition, Patient, Practitioner, Condition, and Observation resources."
+    },
+    {
+      "index": 9,
+      "id": "09_dpdp_compliance",
+      "name": "DPDP Act 2023 Section 6 Granular Consent Artifacts",
+      "fileName": "09_dpdp_privacy_consent_artifacts_dataset.json",
+      "path": "/datasets/09_dpdp_privacy_consent_artifacts_dataset.json",
+      "category": "Legal & Privacy Compliance",
+      "description": "Cryptographically verifiable digital consent artifacts with purpose limitation, multi-lingual notice logs, and right-to-revoke workflows."
+    }
+  ]
+}

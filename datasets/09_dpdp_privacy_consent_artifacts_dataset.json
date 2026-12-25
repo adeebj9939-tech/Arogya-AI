@@ -1,0 +1,70 @@
+{
+  "datasetMetadata": {
+    "featureId": "09_dpdp_compliance",
+    "featureName": "Digital Personal Data Protection (DPDP) Act 2023 Compliance & Consent Artifacts",
+    "version": "2.4.0",
+    "legalFramework": "Digital Personal Data Protection Act 2023 (DPDPA) Section 6 (Consent & Notice) & ISO/IEC 27701",
+    "description": "Standardized electronic consent artifacts, multi-lingual notice logs, purpose-limited data processing scopes, consent revocation mechanisms, and tamper-evident cryptographic audit trails."
+  },
+  "consentArtifacts": [
+    {
+      "consentArtifactId": "DPDP-CONSENT-PAT-90821-2026",
+      "dataPrincipal": {
+        "patientId": "PAT-90821",
+        "name": "Rajesh Kumar Verma",
+        "mobileMasked": "XXXXXX3210",
+        "abhaId": "91-4589-2041-8890"
+      },
+      "dataFiduciary": {
+        "organizationName": "Arogya AI Telemedicine & Hospital Kiosk Gateway",
+        "registrationNumber": "HIP-IN-PATNA-800001",
+        "dataProtectionOfficer": "dpo@arogya-ai.org.in"
+      },
+      "consentTimestampUtc": "2026-08-22T22:58:30Z",
+      "noticeLanguageSelected": "hi",
+      "noticeLanguageTitle": "डिजिटल व्यक्तिगत डेटा संरक्षण सहमति सूचना (DPDP Act 2023 धारा 6)",
+      "noticeTextPresentedHi": "मैं अपनी चिकित्सकीय जांच, लक्षण विश्लेषण, आपातकालीन प्राथमिक उपचार तथा आभा (ABHA) स्वास्थ्य रिकॉर्ड लिंकेज के लिए अपना व्यक्तिगत एवं स्वास्थ्य डेटा साझा करने की स्वेच्छा से सहमति देता/देती हूँ। मुझे ज्ञात है कि मैं किसी भी समय इस सहमति को वापस ले सकता/सकती हूँ।",
+      "noticeTextPresentedEn": "I voluntarily consent to the collection and processing of my health and demographic data for clinical triage, symptom analysis, emergency care, and ABHA record linkage. I understand I retain the right to withdraw this consent at any time.",
+      "processingPurposes": [
+        {
+          "purposeCode": "CLINICAL_TRIAGE_AI",
+          "description": "AI-assisted clinical symptom classification, differential diagnosis, and emergency red-flag screening",
+          "isMandatoryForService": true,
+          "status": "GRANTED"
+        },
+        {
+          "purposeCode": "ABDM_RECORD_EXCHANGE",
+          "description": "Linking and fetching past medical history via Ayushman Bharat Digital Mission (ABDM) Gateway",
+          "isMandatoryForService": false,
+          "status": "GRANTED"
+        },
+        {
+          "purposeCode": "EMERGENCY_AMBULANCE_DISPATCH",
+          "description": "Sharing geo-coordinates and cardiac vitals with 108 Emergency Response Services in life-threatening conditions",
+          "isMandatoryForService": true,
+          "status": "GRANTED"
+        },
+        {
+          "purposeCode": "RESEARCH_ANONYMIZED_AGGREGATION",
+          "description": "De-identified aggregated epidemiological public health analytics",
+          "isMandatoryForService": false,
+          "status": "DECLINED"
+        }
+      ],
+      "dataRetentionPolicy": {
+        "retentionPeriodDays": 3650,
+        "storageLocation": "MeitY Empanelled Cloud Tier-4 Datacenter (India Region Only)",
+        "encryptionStandard": "AES-256 at rest, TLS 1.3 in transit"
+      },
+      "cryptographicProof": {
+        "hashAlgorithm": "SHA-256",
+        "signatureHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "auditLogReference": "AUDIT-LOG-20260822-008912"
+      },
+      "revocationStatus": {
+        "isRevoked": false,
+        "revocationMechanism": "1-Click Right-to-Forget in Patient Portal or SMS keyword 'STOP' to 56161"
+      }
+    }
+  ]
+}

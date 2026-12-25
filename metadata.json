@@ -1,0 +1,6 @@
+{
+  "name": "Arogya AI Kiosk - Clinical History & ABDM Platform",
+  "description": "AI-powered multimodal clinical history intake and medical document digitization kiosk platform for Indian OPDs, featuring ABHA/Aadhaar/Mobile OTP authentication, voice & touch guided history taking, AYUSH Dashavidha Pariksha, OCR document extraction, and physician-ready EMR summaries.",
+  "requestFramePermissions": ["microphone", "camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

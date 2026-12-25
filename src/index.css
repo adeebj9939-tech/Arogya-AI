@@ -1,0 +1,496 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    color-scheme: dark;
+    --app-bg: #020617;
+    --app-card: #0f172a;
+    --app-text: #f8fafc;
+  }
+  
+  html.light {
+    color-scheme: light;
+    --app-bg: #f8fafc;
+    --app-card: #ffffff;
+    --app-text: #0f172a;
+  }
+
+  body {
+    font-family: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    transition: background-color 0.25s ease, color 0.25s ease;
+  }
+}
+
+.font-display {
+  font-family: 'Syne', sans-serif;
+}
+
+.font-mono-tech {
+  font-family: 'JetBrains Mono', monospace;
+}
+
+.font-heading {
+  font-family: 'Space Grotesk', sans-serif;
+}
+
+/* ==========================================================================
+   COMPREHENSIVE WHITE / LIGHT MODE HIGH-CONTRAST CLINICAL ENGINE
+   ========================================================================== */
+
+/* Main Canvas & Body */
+html.light body,
+html.light .bg-slate-950 {
+  background-color: #f8fafc !important;
+  color: #0f172a !important;
+}
+
+/* Cards, Modals, Panels & Drawers */
+html.light .bg-slate-900,
+html.light .bg-slate-900\/90,
+html.light .bg-slate-900\/95,
+html.light .bg-slate-900\/80,
+html.light .bg-slate-900\/70,
+html.light .bg-slate-900\/60,
+html.light .bg-slate-900\/50,
+html.light .bg-slate-900\/40 {
+  background-color: #ffffff !important;
+  color: #0f172a !important;
+}
+
+/* Inner Panels & Sub-containers */
+html.light .bg-slate-800,
+html.light .bg-slate-800\/90,
+html.light .bg-slate-800\/80,
+html.light .bg-slate-800\/70,
+html.light .bg-slate-800\/60,
+html.light .bg-slate-800\/50,
+html.light .bg-slate-800\/40,
+html.light .bg-slate-800\/30 {
+  background-color: #f1f5f9 !important;
+  color: #1e293b !important;
+}
+
+/* Headers & Footers in Light Mode */
+html.light header.bg-slate-950\/90,
+html.light header.bg-slate-950\/80,
+html.light footer.bg-slate-950\/90,
+html.light footer.bg-slate-950\/80,
+html.light .bg-slate-950\/90,
+html.light .bg-slate-950\/80,
+html.light .bg-slate-950\/70 {
+  background-color: rgba(255, 255, 255, 0.95) !important;
+  border-color: #e2e8f0 !important;
+  color: #1e293b !important;
+  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.05) !important;
+}
+
+/* Borders & Dividers */
+html.light .border-slate-800,
+html.light .border-slate-800\/80,
+html.light .border-slate-800\/60,
+html.light .border-slate-800\/40,
+html.light .border-slate-700,
+html.light .border-slate-700\/80,
+html.light .border-slate-700\/50 {
+  border-color: #e2e8f0 !important;
+}
+
+html.light .border-slate-600 {
+  border-color: #cbd5e1 !important;
+}
+
+/* Base Typography Contrast */
+html.light .text-slate-100,
+html.light .text-slate-50,
+html.light .text-white {
+  color: #0f172a !important;
+}
+
+html.light .text-slate-200 {
+  color: #1e293b !important;
+}
+
+html.light .text-slate-300 {
+  color: #334155 !important;
+}
+
+html.light .text-slate-400 {
+  color: #475569 !important;
+}
+
+html.light .text-slate-500 {
+  color: #64748b !important;
+}
+
+html.light .text-slate-600 {
+  color: #64748b !important;
+}
+
+/* Clinical Accents: Cyan & Teal (High Contrast in White Mode) */
+html.light .text-cyan-400,
+html.light .text-cyan-300,
+html.light .text-cyan-200 {
+  color: #0369a1 !important; /* sky-700 for high legibility */
+}
+
+html.light .text-teal-400,
+html.light .text-teal-300,
+html.light .text-teal-200 {
+  color: #0f766e !important; /* teal-700 */
+}
+
+html.light .text-sky-400,
+html.light .text-sky-300 {
+  color: #0284c7 !important;
+}
+
+/* Clinical Accents: Emerald & Green */
+html.light .text-emerald-400,
+html.light .text-emerald-300,
+html.light .text-emerald-200,
+html.light .text-green-400,
+html.light .text-green-300 {
+  color: #047857 !important; /* emerald-700 */
+}
+
+/* Clinical Accents: Amber & Yellow */
+html.light .text-amber-400,
+html.light .text-amber-300,
+html.light .text-amber-200,
+html.light .text-yellow-400,
+html.light .text-yellow-300 {
+  color: #b45309 !important; /* amber-700 */
+}
+
+/* Clinical Accents: Rose, Red & Indigo */
+html.light .text-rose-400,
+html.light .text-rose-300,
+html.light .text-red-400 {
+  color: #be123c !important; /* rose-700 */
+}
+
+html.light .text-indigo-400,
+html.light .text-indigo-300,
+html.light .text-purple-400,
+html.light .text-violet-400 {
+  color: #4338ca !important; /* indigo-700 */
+}
+
+/* Tinted Card Backgrounds in Light Mode */
+html.light .bg-cyan-950\/40,
+html.light .bg-cyan-950\/50,
+html.light .bg-cyan-950\/60,
+html.light .bg-cyan-950\/80,
+html.light .bg-cyan-950 {
+  background-color: #f0f9ff !important;
+  color: #0369a1 !important;
+  border-color: #bae6fd !important;
+}
+
+html.light .bg-emerald-950\/40,
+html.light .bg-emerald-950\/50,
+html.light .bg-emerald-950\/60,
+html.light .bg-emerald-950\/70,
+html.light .bg-emerald-950\/80,
+html.light .bg-emerald-950 {
+  background-color: #f0fdf4 !important;
+  color: #047857 !important;
+  border-color: #bbf7d0 !important;
+}
+
+html.light .bg-indigo-950\/40,
+html.light .bg-indigo-950\/50,
+html.light .bg-indigo-950\/60,
+html.light .bg-indigo-950 {
+  background-color: #eef2ff !important;
+  color: #3730a3 !important;
+  border-color: #c7d2fe !important;
+}
+
+html.light .bg-rose-950\/50,
+html.light .bg-rose-950\/40,
+html.light .bg-rose-950 {
+  background-color: #fff1f2 !important;
+  color: #9f1239 !important;
+  border-color: #fecdd3 !important;
+}
+
+html.light .bg-amber-950\/50,
+html.light .bg-amber-950\/40,
+html.light .bg-amber-950 {
+  background-color: #fffbeb !important;
+  color: #92400e !important;
+  border-color: #fde68a !important;
+}
+
+html.light .bg-purple-950\/50,
+html.light .bg-purple-950\/40,
+html.light .bg-purple-950 {
+  background-color: #faf5ff !important;
+  color: #6b21a8 !important;
+  border-color: #e9d5ff !important;
+}
+
+/* Tinted Borders */
+html.light .border-cyan-800\/40,
+html.light .border-cyan-800,
+html.light .border-cyan-700,
+html.light .border-cyan-500\/40,
+html.light .border-cyan-500\/30 {
+  border-color: #7dd3fc !important;
+}
+
+html.light .border-emerald-800\/40,
+html.light .border-emerald-800,
+html.light .border-emerald-700,
+html.light .border-emerald-500\/40,
+html.light .border-emerald-500\/30 {
+  border-color: #86efac !important;
+}
+
+html.light .border-indigo-800,
+html.light .border-indigo-700 {
+  border-color: #a5b4fc !important;
+}
+
+html.light .border-amber-800,
+html.light .border-amber-700 {
+  border-color: #fcd34d !important;
+}
+
+/* Form Controls & Inputs */
+html.light input:not([type="checkbox"]):not([type="radio"]),
+html.light select,
+html.light textarea {
+  background-color: #ffffff !important;
+  color: #0f172a !important;
+  border-color: #cbd5e1 !important;
+  box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05) !important;
+}
+
+html.light input:focus,
+html.light select:focus,
+html.light textarea:focus {
+  border-color: #0284c7 !important;
+  outline: 2px solid rgba(2, 132, 199, 0.2) !important;
+}
+
+html.light input::placeholder,
+html.light textarea::placeholder {
+  color: #94a3b8 !important;
+}
+
+/* Special Button Inversion Rules (Primary Action Buttons) */
+html.light .bg-cyan-500,
+html.light .bg-cyan-400 {
+  background-color: #0284c7 !important;
+  color: #ffffff !important;
+}
+
+html.light .bg-cyan-500:hover,
+html.light .bg-cyan-400:hover {
+  background-color: #0369a1 !important;
+}
+
+html.light .bg-cyan-500 span,
+html.light .bg-cyan-500 svg,
+html.light .bg-cyan-400 span,
+html.light .bg-cyan-400 svg {
+  color: #ffffff !important;
+}
+
+html.light .bg-emerald-500,
+html.light .bg-emerald-600 {
+  background-color: #059669 !important;
+  color: #ffffff !important;
+}
+
+html.light .bg-emerald-500 span,
+html.light .bg-emerald-500 svg,
+html.light .bg-emerald-600 span,
+html.light .bg-emerald-600 svg {
+  color: #ffffff !important;
+}
+
+/* Glass Panels & Shadows in Light Mode */
+.glass-panel {
+  background: rgba(10, 25, 47, 0.7);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(14, 165, 233, 0.22);
+  box-shadow: 0 12px 40px 0 rgba(2, 6, 23, 0.6), inset 0 0 20px rgba(0, 210, 180, 0.05);
+}
+
+html.light .glass-panel {
+  background: rgba(255, 255, 255, 0.95) !important;
+  border: 1px solid rgba(226, 232, 240, 0.9) !important;
+  box-shadow: 0 10px 30px 0 rgba(15, 23, 42, 0.07), 0 1px 3px 0 rgba(0, 0, 0, 0.04) !important;
+  color: #0f172a !important;
+}
+
+.glass-pearl {
+  background: rgba(255, 255, 255, 0.82);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(226, 232, 240, 0.9);
+  box-shadow: 0 16px 48px -8px rgba(15, 23, 42, 0.08), 0 4px 16px -2px rgba(14, 165, 233, 0.06), inset 0 1px 2px rgba(255, 255, 255, 0.95);
+}
+
+html.light .glass-pearl {
+  background: #ffffff !important;
+  border: 1px solid #e2e8f0 !important;
+  box-shadow: 0 12px 36px -4px rgba(15, 23, 42, 0.08), 0 4px 12px rgba(0, 0, 0, 0.03) !important;
+}
+
+.glass-pearl-dark {
+  background: rgba(15, 23, 42, 0.78);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(56, 189, 248, 0.2);
+  box-shadow: 0 20px 50px -10px rgba(2, 6, 23, 0.7), inset 0 1px 1px rgba(255, 255, 255, 0.1);
+}
+
+html.light .glass-pearl-dark {
+  background: #ffffff !important;
+  border: 1px solid #e2e8f0 !important;
+  box-shadow: 0 12px 36px -4px rgba(15, 23, 42, 0.08) !important;
+}
+
+.glass-teal {
+  background: rgba(13, 148, 136, 0.12);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(20, 184, 166, 0.35);
+  box-shadow: 0 8px 32px 0 rgba(13, 148, 136, 0.15), inset 0 0 16px rgba(45, 212, 191, 0.1);
+}
+
+html.light .glass-teal {
+  background: #f0fdf4 !important;
+  border: 1px solid #86efac !important;
+  box-shadow: 0 8px 24px 0 rgba(5, 150, 105, 0.08) !important;
+}
+
+.glass-cyan {
+  background: rgba(14, 165, 233, 0.12);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  box-shadow: 0 8px 32px 0 rgba(14, 165, 233, 0.15), inset 0 0 16px rgba(56, 189, 248, 0.1);
+}
+
+html.light .glass-cyan {
+  background: #f0f9ff !important;
+  border: 1px solid #7dd3fc !important;
+  box-shadow: 0 8px 24px 0 rgba(2, 132, 199, 0.08) !important;
+}
+
+/* Glow Effects */
+.glow-cyan {
+  text-shadow: 0 0 20px rgba(14, 165, 233, 0.6), 0 0 40px rgba(0, 210, 180, 0.35);
+}
+
+html.light .glow-cyan {
+  text-shadow: none !important;
+  color: #0369a1 !important;
+}
+
+.glow-teal {
+  text-shadow: 0 0 20px rgba(20, 184, 166, 0.6), 0 0 40px rgba(45, 212, 191, 0.35);
+}
+
+html.light .glow-teal {
+  text-shadow: none !important;
+  color: #0f766e !important;
+}
+
+.shadow-glow-cyan {
+  box-shadow: 0 0 30px rgba(14, 165, 233, 0.35);
+}
+
+html.light .shadow-glow-cyan {
+  box-shadow: 0 8px 24px rgba(2, 132, 199, 0.15) !important;
+}
+
+.shadow-glow-teal {
+  box-shadow: 0 0 30px rgba(20, 184, 166, 0.35);
+}
+
+html.light .shadow-glow-teal {
+  box-shadow: 0 8px 24px rgba(13, 148, 136, 0.15) !important;
+}
+
+.shadow-glow-pearl {
+  box-shadow: 0 10px 35px -5px rgba(14, 165, 233, 0.25), 0 0 0 1px rgba(255, 255, 255, 0.8);
+}
+
+html.light .shadow-glow-pearl {
+  box-shadow: 0 10px 25px -3px rgba(15, 23, 42, 0.08) !important;
+}
+
+/* 3D Embossed Text Effect */
+.text-embossed-3d {
+  text-shadow: 
+    0 1px 0 #0284c7,
+    0 2px 0 #0369a1,
+    0 3px 0 #075985,
+    0 4px 0 #0c4a6e,
+    0 6px 1px rgba(0, 0, 0, 0.4),
+    0 0 25px rgba(56, 189, 248, 0.7),
+    0 0 50px rgba(45, 212, 191, 0.4);
+}
+
+html.light .text-embossed-3d {
+  text-shadow: 
+    0 1px 0 #bae6fd,
+    0 2px 0 #7dd3fc,
+    0 3px 1px rgba(15, 23, 42, 0.1),
+    0 0 20px rgba(2, 132, 199, 0.2) !important;
+  color: #0369a1 !important;
+}
+
+/* Background Grids */
+.tech-grid {
+  background-size: 48px 48px;
+  background-image: 
+    linear-gradient(to right, rgba(14, 165, 233, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(14, 165, 233, 0.06) 1px, transparent 1px);
+}
+
+html.light .tech-grid {
+  background-size: 48px 48px;
+  background-image: 
+    linear-gradient(to right, rgba(2, 132, 199, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(2, 132, 199, 0.05) 1px, transparent 1px) !important;
+}
+
+.tech-grid-light {
+  background-size: 48px 48px;
+  background-image: 
+    linear-gradient(to right, rgba(14, 165, 233, 0.07) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(14, 165, 233, 0.07) 1px, transparent 1px);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(15, 23, 42, 0.8);
+}
+html.light ::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(14, 165, 233, 0.4);
+  border-radius: 3px;
+}
+html.light ::-webkit-scrollbar-thumb {
+  background: rgba(2, 132, 199, 0.35);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(14, 165, 233, 0.7);
+}
+html.light ::-webkit-scrollbar-thumb:hover {
+  background: rgba(2, 132, 199, 0.6);
+}

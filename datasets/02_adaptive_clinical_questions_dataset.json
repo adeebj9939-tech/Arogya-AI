@@ -1,0 +1,93 @@
+{
+  "datasetMetadata": {
+    "featureId": "02_adaptive_clinical_questions",
+    "featureName": "Adaptive Clinical Questioning & Dynamic Inquiry Trees",
+    "version": "2.1.0",
+    "framework": "SOCRATES Pain & Symptom Characterization (Site, Onset, Character, Radiation, Associations, Time course, Exacerbating/Relieving factors, Severity)",
+    "description": "Dynamic clinical branching decision trees that adapt subsequent medical prompts based on patient responses, locus selection, and risk factors."
+  },
+  "branchingQuestionTrees": [
+    {
+      "treeId": "TREE-CHEST-PAIN-SOCRATES",
+      "triggerLocus": "LOCUS-CHEST-SUBSTERNAL",
+      "initialPrompt": {
+        "id": "CP-Q1-CHARACTER",
+        "questionHi": "छाती के दर्द का प्रकार कैसा है?",
+        "questionEn": "What is the character of your chest pain?",
+        "questionBho": "छाती के दरद कइसन लागत बा?",
+        "questionMai": "छातीक पीड़ा कोना बुझाइत अछि?",
+        "inputType": "SINGLE_CHOICE",
+        "options": [
+          { "labelHi": "दबाव या पत्थर जैसा भारीपन", "labelEn": "Crushing / Heaviness like a stone", "nextQuestionId": "CP-Q2-RADIATION", "riskScore": 4, "isRedFlag": true },
+          { "labelHi": "सुई या चाकू चुभने जैसा तीखा दर्द", "labelEn": "Sharp / Pleuritic / Stabbing", "nextQuestionId": "CP-Q2-RESPIRATORY", "riskScore": 2, "isRedFlag": false },
+          { "labelHi": "खट्टे डकार के साथ सीने में जलन", "labelEn": "Burning / Acid regurgitation", "nextQuestionId": "CP-Q2-GASTRIC", "riskScore": 1, "isRedFlag": false }
+        ]
+      },
+      "subsequentNodes": [
+        {
+          "id": "CP-Q2-RADIATION",
+          "questionHi": "क्या यह दर्द कहीं और फैल रहा है?",
+          "questionEn": "Does this pain radiate anywhere else?",
+          "questionBho": "का ई दरद बायां हाथ, गदहा या जबड़ा में भागत बा?",
+          "inputType": "MULTI_CHOICE",
+          "options": [
+            { "labelHi": "बाएं हाथ / कंधे में", "labelEn": "Left arm / Shoulder", "weight": 5, "acsFlag": true },
+            { "labelHi": "जबड़े या गर्दन में", "labelEn": "Jaw / Neck / Throat", "weight": 4, "acsFlag": true },
+            { "labelHi": "पीठ के दोनों कंधों के बीच", "labelEn": "Interscapular back (Aortic dissection risk)", "weight": 5, "dissectionFlag": true },
+            { "labelHi": "कहीं नहीं फैलता", "labelEn": "Localized to chest only", "weight": 1 }
+          ]
+        },
+        {
+          "id": "CP-Q3-DIAPHORESIS",
+          "questionHi": "क्या आपको अचानक पसीना, घबराहट या उल्टी आ रही है?",
+          "questionEn": "Are you experiencing profuse cold sweating, palpitations, or nausea?",
+          "questionBho": "का देह ठंडा पड़ के पसीना छूटत बा आ धकधकी बा?",
+          "inputType": "BOOLEAN_YES_NO",
+          "criticalAlertOnTrue": "ACUTE_CORONARY_SYNDROME_TRIAGE_ALERT"
+        }
+      ]
+    },
+    {
+      "treeId": "TREE-ABDOMINAL-PAIN-TRIAGE",
+      "triggerLocus": "LOCUS-RIGHT-ILIAC-FOSSA",
+      "initialPrompt": {
+        "id": "ABD-Q1-ONSET",
+        "questionHi": "यह पेट दर्द कैसे शुरू हुआ था?",
+        "questionEn": "How did this abdominal pain begin?",
+        "questionBho": "ई पेट दरद कइसे सुरू भइल रहे?",
+        "inputType": "SINGLE_CHOICE",
+        "options": [
+          { "labelHi": "नाभि के पास शुरू हुआ और फिर दाईं तरफ नीचे आ गया", "labelEn": "Started periumbilically and migrated to RIF (Murphy sign / Appendicitis pattern)", "nextQuestionId": "ABD-Q2-MOVEMENT", "riskScore": 5 },
+          { "labelHi": "अचानक बिजली के झटके की तरह तेज हुआ", "labelEn": "Sudden catastrophic onset", "nextQuestionId": "ABD-Q2-RIGIDITY", "riskScore": 5 },
+          { "labelHi": "धीरे-धीरे कई दिनों से हल्का-हल्का बना हुआ है", "labelEn": "Subacute / Chronic intermittent", "nextQuestionId": "ABD-Q2-DIET", "riskScore": 2 }
+        ]
+      },
+      "subsequentNodes": [
+        {
+          "id": "ABD-Q2-MOVEMENT",
+          "questionHi": "क्या चलने, खांसने या हिलने पर दर्द और ज्यादा बढ़ जाता है?",
+          "questionEn": "Does coughing, walking or jumping worsen the pain sharply?",
+          "questionBho": "का खोंखला प या चलला प पेटवा में झटका लागेला?",
+          "inputType": "BOOLEAN_YES_NO",
+          "peritonealIrritationIndicator": true
+        }
+      ]
+    },
+    {
+      "treeId": "TREE-FEVER-ALTERED-SENSORIUM",
+      "triggerLocus": "LOCUS-HEAD-TEMPORAL",
+      "initialPrompt": {
+        "id": "FEV-Q1-DURATION",
+        "questionHi": "बुखार कितने दिनों से है और ठंड/कंपकंपी लगती है?",
+        "questionEn": "How many days of fever, and is it associated with rigors/chills?",
+        "questionBho": "बुखार कई दिन से बा आ का जाड़ा लग के कांपत बानी?",
+        "inputType": "SINGLE_CHOICE",
+        "options": [
+          { "labelHi": "तेज बुखार के साथ गर्दन में अकड़न और बेहोशी/भ्रम", "labelEn": "High fever + Neck stiffness + Confusion (Meningitis / Encephalitis)", "riskScore": 5, "isEmergency": true },
+          { "labelHi": "हर तीसरे दिन कपकपी के साथ तेज बुखार आता है", "labelEn": "Quotidian/Tertiary spikes with rigors (Malaria)", "riskScore": 3 },
+          { "labelHi": "हल्का बुखार, सूखी खांसी और स्वाद/गंध की कमी", "labelEn": "Low grade fever + Dry cough + Anosmia", "riskScore": 2 }
+        ]
+      }
+    }
+  ]
+}

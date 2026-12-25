@@ -1,0 +1,71 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Patients Collection: Public hospital kiosk read/write access for patient intake and lookup
+    match /patients/{patientId} {
+      allow read, write: if true;
+    }
+
+    // Clinical Sessions Collection: Storing and viewing doctor EMR summaries
+    match /clinical_sessions/{sessionId} {
+      allow read, write: if true;
+    }
+
+    // OTP Logs Collection: Audit trail for kiosk authentication
+    match /otp_logs/{logId} {
+      allow read, write: if true;
+    }
+
+    // Feature 1: Multimodal Dual-Input records
+    match /multimodal_inputs/{docId} {
+      allow read, write: if true;
+    }
+
+    // Feature 2: Adaptive Clinical Questions
+    match /adaptive_questions/{docId} {
+      allow read, write: if true;
+    }
+
+    // Feature 3: Emergency Red-Flag alerts
+    match /emergency_alerts/{docId} {
+      allow read, write: if true;
+    }
+
+    // Feature 4: AYUSH Assessments & Prakriti records
+    match /ayush_assessments/{docId} {
+      allow read, write: if true;
+    }
+
+    // Feature 5: Medical OCR & Entity extractions
+    match /ocr_records/{docId} {
+      allow read, write: if true;
+    }
+    match /ocr_documents/{docId} {
+      allow read, write: if true;
+    }
+
+    // Feature 6: Chronological Medical Timelines
+    match /timeline_milestones/{docId} {
+      allow read, write: if true;
+    }
+
+    // Feature 7: Physician-Ready SOAP Summaries
+    match /physician_summaries/{docId} {
+      allow read, write: if true;
+    }
+
+    // Feature 8: ABDM & FHIR R4 Bundles
+    match /fhir_bundles/{docId} {
+      allow read, write: if true;
+    }
+
+    // Feature 9: DPDP 2023 Consent Logs & Compliance
+    match /dpdp_consents/{consentId} {
+      allow read, write: if true;
+    }
+    match /dpdp_consent_logs/{consentId} {
+      allow read, write: if true;
+    }
+  }
+}
+

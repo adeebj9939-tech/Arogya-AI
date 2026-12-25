@@ -1,0 +1,123 @@
+{
+  "datasetMetadata": {
+    "featureId": "04_ayush_integrative_diagnostics",
+    "featureName": "Dedicated AYUSH Integrative Diagnostics & Ashtavidha Pariksha Engine",
+    "version": "2.5.0",
+    "ayurvedicCanon": "Charaka Samhita, Sushruta Samhita, Ashtanga Hridaya & CCRAS National Standards",
+    "description": "Standardized dataset mapping Ashtavidha Pariksha (8-fold examination), Tridoshic Vata-Pitta-Kapha imbalance scoring, Prakriti analysis, Pathya-Apathya dietary lifestyle rules, and classical Ayurvedic/Ayush formulations."
+  },
+  "ashtavidhaParikshaMetrics": [
+    {
+      "parikshaId": "NADI-PULSE",
+      "sanskritName": "नाड़ी परीक्षा (Nadi Pariksha / Radial Pulse Assessment)",
+      "doshaManifestations": {
+        "vata": { "gati": "Sarpa Gati (Serpentine / Quick / Irregular)", "pulseRate": "80-100 bpm", "qualities": ["Laghu (Light)", "Chala (Mobile)", "Ruksha (Dry)"] },
+        "pitta": { "gati": "Manduka Gati (Froglike / Jumping / Hot)", "pulseRate": "70-80 bpm", "qualities": ["Tikshna (Sharp)", "Ushna (Warm)", "Sara (Flowing)"] },
+        "kapha": { "gati": "Hamsa / Mayura Gati (Swan / Slow / Steady)", "pulseRate": "60-70 bpm", "qualities": ["Guru (Heavy)", "Manda (Slow)", "Snigdha (Unctuous)"] }
+      }
+    },
+    {
+      "parikshaId": "JIHWA-TONGUE",
+      "sanskritName": "जिह्वा परीक्षा (Jihwa Pariksha / Lingual & Ama Assessment)",
+      "doshaManifestations": {
+        "vata": "Shyava Varna (Darkish/Bluish), Cracked, Dry with coarse papillae",
+        "pitta": "Rakta Varna (Deep Red/Crimson), Yellowish center coating, Burning sensation",
+        "kapha": "Shweta Varna (Thick white slimy coat indicating Ama accumulation), Moist, Indented margins"
+      }
+    },
+    {
+      "parikshaId": "MUTRA-URINE",
+      "sanskritName": "मूत्र परीक्षा (Mutra Pariksha / Urine Assessment)",
+      "doshaManifestations": {
+        "vata": "Pale, clear, frothy with irregular voiding frequency",
+        "pitta": "Deep yellow/amber, hot sensation, acidic odor",
+        "kapha": "Turbid, whitish, dense, oily sediment"
+      }
+    },
+    {
+      "parikshaId": "MALA-STOOL",
+      "sanskritName": "मल परीक्षा (Mala Pariksha / Bowel Assessment)",
+      "doshaManifestations": {
+        "vata": "Hard, dry, dark pellets, severe constipation (Vibandha)",
+        "pitta": "Loose, yellowish, foul odor with burning perianal sensation",
+        "kapha": "Heavy, sinkable, mucus-laden, sluggish evacuation"
+      }
+    },
+    {
+      "parikshaId": "SHABDA-VOICE",
+      "sanskritName": "शब्द परीक्षा (Shabda Pariksha / Voice & Acoustic Tone)",
+      "doshaManifestations": {
+        "vata": "Hoarse, low pitch, rapid, dry cough",
+        "pitta": "Loud, commanding, irritable, shrill",
+        "kapha": "Deep resonant, sweet, congested tone"
+      }
+    },
+    {
+      "parikshaId": "SPARSHA-TOUCH",
+      "sanskritName": "स्पर्श परीक्षा (Sparsha Pariksha / Skin Temperature & Texture)",
+      "doshaManifestations": {
+        "vata": "Cold, dry, rough skin with prominent veins",
+        "pitta": "Warm, tender, flushed with prone to sweating and rashes",
+        "kapha": "Cool, moist, smooth, thick skin"
+      }
+    },
+    {
+      "parikshaId": "DRIK-EYES",
+      "sanskritName": "दृक् परीक्षा (Drik Pariksha / Sclera & Ocular Assessment)",
+      "doshaManifestations": {
+        "vata": "Dry, lusterless, twitching, dull sclera",
+        "pitta": "Injected, reddish/yellow sclera, photophobia",
+        "kapha": "Lustrous, clear, white sclera with thick eyelashes and watery secretions"
+      }
+    },
+    {
+      "parikshaId": "AAKRITI-BUILD",
+      "sanskritName": "आकृति परीक्षा (Aakriti Pariksha / Body Habitus & Constitution)",
+      "doshaManifestations": {
+        "vata": "Slender, ectomorphic, visible joints, prominent tendons",
+        "pitta": "Medium muscular, mesomorphic, moderate build",
+        "kapha": "Broad-shouldered, endomorphic, sturdy, prone to adiposity"
+      }
+    }
+  ],
+  "prakritiProfiles": [
+    {
+      "prakriti": "Pitta-Vata Predominant (पित्त-वात प्रधान)",
+      "doshaDistribution": { "vata": 35, "pitta": 50, "kapha": 15 },
+      "pathyaAharaDiet": [
+        "Cooling substances: Coconut water (नालिकेर जल), Sweet pomegranate (दाड़िम), Ghee (गोघृत)",
+        "Grains: Old Basmati rice, barley (यव), soaked moong dal",
+        "Herbs: Shatavari, Brahmi, Guduchi"
+      ],
+      "apathyaAharaForbidden": [
+        "Excessive chili, vinegar, mustard oil (अत्यधिक कटु-अम्ल-लवण रस)",
+        "Deep-fried street snacks, stale refrigerated meals",
+        "Direct harsh sunlight exposure and late-night awakening (रात्रि जागरण)"
+      ],
+      "classicalFormulations": [
+        { "name": "Kamadudha Ras (Mukta Yukta)", "dosage": "250 mg twice daily with honey", "indication": "Acid dyspepsia & internal heat" },
+        { "name": "Avipattikar Churna", "dosage": "3-5 grams before meals with lukewarm water", "indication": "Pitta balance & bowel regulation" },
+        { "name": "Guduchi Ghana Vati", "dosage": "500 mg twice daily after food", "indication": "Immunomodulation & gentle detox" }
+      ]
+    },
+    {
+      "prakriti": "Kapha-Vata Predominant (कफ-वात प्रधान)",
+      "doshaDistribution": { "vata": 40, "pitta": 15, "kapha": 45 },
+      "pathyaAharaDiet": [
+        "Warm, light spices: Ginger (आर्द्रक), Pippali, Black pepper, Turmeric (हरिद्रा)",
+        "Warm herbal decoctions (काढ़ा), roasted grains, honey in lukewarm water",
+        "Light physical exercise (व्यायाम) and Surya Namaskar at dawn"
+      ],
+      "apathyaAharaForbidden": [
+        "Chilled water, ice cream, heavy sweets made of refined flour (मैदा)",
+        "Daytime sleep (दिवास्वप्न), sedentary inactivity",
+        "Excessive heavy curd and banana intake at night"
+      ],
+      "classicalFormulations": [
+        { "name": "Trikatu Churna", "dosage": "1.5 grams with raw honey after meals", "indication": "Kindles digestive Agni & clears mucosal congestion" },
+        { "name": "Kanchanar Guggulu", "dosage": "2 tablets twice daily with warm water", "indication": "Lymphatic flow & Kapha reduction" },
+        { "name": "Sitopaladi Churna", "dosage": "3 grams with ghee and honey", "indication": "Respiratory wellness" }
+      ]
+    }
+  ]
+}

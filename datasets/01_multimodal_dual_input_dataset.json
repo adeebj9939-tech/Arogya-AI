@@ -1,0 +1,165 @@
+{
+  "datasetMetadata": {
+    "featureId": "01_multimodal_dual_input",
+    "featureName": "Multimodal Dual-Input Engine Dataset",
+    "version": "2.4.0",
+    "lastUpdated": "2026-08-23",
+    "clinicalStandard": "SNOMED-CT & LOINC Coordinated Spatial-Acoustic Vocabulary",
+    "supportedDialectsCount": 18,
+    "description": "Bimodal tactile 2D anatomical coordinate mapping synchronized with multi-dialect Indian phonetic speech recognition for rural low-literacy triage."
+  },
+  "anatomicalLoci": [
+    {
+      "locusId": "LOCUS-CHEST-SUBSTERNAL",
+      "anatomicalRegion": "Chest / Retrosternal",
+      "coordinates2D": { "x": 50, "y": 32, "radius": 8 },
+      "snomedCode": "29857009",
+      "loincCode": "LA11842-4",
+      "commonVernacularTerms": {
+        "hi": ["छाती में दर्द", "सीने में भारीपन", "छाती में जलन"],
+        "bho": ["छतिया में दरद", "छाती भारी लागत बा", "सीना जरेला"],
+        "mai": ["छाती मे पीड़ा", "हृदय पर बोझ", "सीना जड़नाय"],
+        "mag": ["छाती में दुखाई", "छाती भारी हो रहल हे"],
+        "bengali": ["বুকে ব্যথা", "বুকে চাপ লাগা"],
+        "tamil": ["மார்பு வலி", "நெஞ்சு பாரம்"],
+        "telugu": ["ఛాతీ నొప్పి", "రొమ్ము బరువు"],
+        "en": ["Substernal chest pain", "Chest heaviness", "Retrosternal burning"]
+      },
+      "symptomCorrelations": [
+        { "symptom": "Acute Anginal Pain", "urgency": "EMERGENCY_CRITICAL", "redFlag": true },
+        { "symptom": "Gastroesophageal Reflux", "urgency": "MODERATE", "redFlag": false },
+        { "symptom": "Costochondritis", "urgency": "LOW", "redFlag": false }
+      ]
+    },
+    {
+      "locusId": "LOCUS-EPIGASTRIC-ABDOMEN",
+      "anatomicalRegion": "Epigastrium / Upper Abdomen",
+      "coordinates2D": { "x": 50, "y": 44, "radius": 7 },
+      "snomedCode": "279039007",
+      "loincCode": "LA11843-2",
+      "commonVernacularTerms": {
+        "hi": ["पेट के ऊपरी हिस्से में जलन", "नाभि के ऊपर मरोड़"],
+        "bho": ["पेटवा के उपरा दरद", "ढेकार आवेला", "पेटवा मरोड़ेला"],
+        "mai": ["पेटक ऊपरी भाग मे दर्द", "अपच ओ एसिडिटी"],
+        "mag": ["पेट में ऐंठन", "खट्टा ढेकार आव हे"],
+        "bengali": ["পেটের উপরের অংশে ব্যথা", "অম্বল ও বুকজ্বালা"],
+        "tamil": ["மேல் வயிற்று வலி", "எரிச்சல்"],
+        "telugu": ["పై కడుపు నొప్పి", "మంట"],
+        "en": ["Epigastric tenderness", "Acid dyspepsia", "Upper abdominal cramps"]
+      },
+      "symptomCorrelations": [
+        { "symptom": "Peptic Ulcer Disease", "urgency": "MODERATE", "redFlag": false },
+        { "symptom": "Acute Pancreatitis", "urgency": "EMERGENCY_HIGH", "redFlag": true },
+        { "symptom": "Gastritis / Indigestion", "urgency": "LOW", "redFlag": false }
+      ]
+    },
+    {
+      "locusId": "LOCUS-RIGHT-ILIAC-FOSSA",
+      "anatomicalRegion": "Right Lower Abdomen / RIF",
+      "coordinates2D": { "x": 42, "y": 56, "radius": 6 },
+      "snomedCode": "48544008",
+      "loincCode": "LA11844-0",
+      "commonVernacularTerms": {
+        "hi": ["दाहिनी तरफ पेट के नीचे तेज दर्द", "चूकना या छूने पर दर्द"],
+        "bho": ["दाहिना कोखिया में जोर दरद", "हाथ लगइला प चिल्ला उठत बानी"],
+        "mai": ["दाहिना पेटक नीचा मे असह्य पीड़ा"],
+        "mag": ["दाहिना तरफ दुखाई जोर से"],
+        "bengali": ["ডানদিকের তলপেটে তীব্র ব্যথা"],
+        "tamil": ["வலது கீழ் வயிற்று வலி"],
+        "telugu": ["కుడి క్రింది పొట్ట నొప్పి"],
+        "en": ["Right lower quadrant pain", "Rebound tenderness at McBurney point"]
+      },
+      "symptomCorrelations": [
+        { "symptom": "Acute Appendicitis", "urgency": "EMERGENCY_HIGH", "redFlag": true },
+        { "symptom": "Mesenteric Lymphadenitis", "urgency": "MODERATE", "redFlag": false }
+      ]
+    },
+    {
+      "locusId": "LOCUS-HEAD-TEMPORAL",
+      "anatomicalRegion": "Head / Frontal & Temporal",
+      "coordinates2D": { "x": 50, "y": 14, "radius": 9 },
+      "snomedCode": "25064002",
+      "loincCode": "LA11845-7",
+      "commonVernacularTerms": {
+        "hi": ["सिर में तेज फटन जैसा दर्द", "आधा कपारी"],
+        "bho": ["माथा फटत बा", "आधकपारी के दरद", "माथा घुमावत बा"],
+        "mai": ["मस्तक मे भयानक पीड़ा", "अधकपारी"],
+        "mag": ["माथा भारी हे", "चक्कर आवे हे"],
+        "bengali": ["মাথা তীব্র যন্ত্রণা", "আধকপালে মাথা ব্যথা"],
+        "tamil": ["தலை வலி", "ஒற்றைத் தலைவலி"],
+        "telugu": ["తీవ్రమైన తలనొప్పి", "మైగ్రేన్"],
+        "en": ["Throbbing temporal headache", "Migraine with aura", "Thunderclap headache"]
+      },
+      "symptomCorrelations": [
+        { "symptom": "Hypertensive Encephalopathy", "urgency": "EMERGENCY_CRITICAL", "redFlag": true },
+        { "symptom": "Migraine with Aura", "urgency": "MODERATE", "redFlag": false },
+        { "symptom": "Tension-type Headache", "urgency": "LOW", "redFlag": false }
+      ]
+    },
+    {
+      "locusId": "LOCUS-LUMBAR-SPINE",
+      "anatomicalRegion": "Lower Back / Lumbo-Sacral Spine",
+      "coordinates2D": { "x": 50, "y": 58, "radius": 9 },
+      "snomedCode": "279039007",
+      "loincCode": "LA11846-5",
+      "commonVernacularTerms": {
+        "hi": ["कमर में तेज अकड़न", "रीढ़ की हड्डी में दर्द"],
+        "bho": ["कमरिया में दरद", "झुकल नइखे जात", "डांड़ टूटल जाता"],
+        "mai": ["कमर मे भारी पीड़ा", "झुकबामे कष्ट"],
+        "mag": ["कमर बहुत दुखित हे"],
+        "bengali": ["কোমরে অসহ্য যন্ত্রণা", "পিঠের নীচের অংশে ব্যথা"],
+        "tamil": ["இடுப்பு வலி", "முதுகு வலி"],
+        "telugu": ["నడుము నొప్పి", "వెన్ను నొప్పి"],
+        "en": ["Lumbar disc protrusion", "Sciatic radiation", "Lumbago"]
+      },
+      "symptomCorrelations": [
+        { "symptom": "Cauda Equina Syndrome (if bowel/bladder loss)", "urgency": "EMERGENCY_CRITICAL", "redFlag": true },
+        { "symptom": "Mechanical Lumbar Strain", "urgency": "LOW", "redFlag": false }
+      ]
+    }
+  ],
+  "speechAcousticCorpus": [
+    {
+      "sampleId": "VOICE-BHO-001",
+      "dialect": "bho",
+      "dialectName": "Bhojpuri (भोजपुरी)",
+      "phoneticAudioText": "हमार सीना में दु दिन से बहुत जलन आ भारीपन लागत बा, सांस लेवे में दिक्कत होखत बा।",
+      "transcriptionHi": "मेरे सीने में दो दिन से बहुत जलन और भारीपन लग रहा है, सांस लेने में दिक्कत हो रही है।",
+      "transcriptionEn": "I have had severe burning and heaviness in my chest for 2 days, having difficulty breathing.",
+      "extractedEntities": {
+        "anatomicalLoci": ["LOCUS-CHEST-SUBSTERNAL"],
+        "durationDays": 2,
+        "severityScore": 8,
+        "accompanyingSymptoms": ["Dyspnea (सांस फूलना)", "Chest Heaviness"]
+      }
+    },
+    {
+      "sampleId": "VOICE-MAI-002",
+      "dialect": "mai",
+      "dialectName": "Maithili (मैथिली)",
+      "phoneticAudioText": "हमरा पेटक दाहिना कात मे भोर सँ असह्य पीड़ा भऽ रहल अछि, उल्टी सेहो भेल अछि।",
+      "transcriptionHi": "मुझे पेट के दाहिनी तरफ सुबह से असहनीय दर्द हो रहा है, उल्टी भी हुई है।",
+      "transcriptionEn": "I have excruciating pain on the right side of my abdomen since morning, also had vomiting.",
+      "extractedEntities": {
+        "anatomicalLoci": ["LOCUS-RIGHT-ILIAC-FOSSA"],
+        "durationHours": 8,
+        "severityScore": 9,
+        "accompanyingSymptoms": ["Nausea & Emesis", "Right Lower Quadrant Tenderness"]
+      }
+    },
+    {
+      "sampleId": "VOICE-MAG-003",
+      "dialect": "mag",
+      "dialectName": "Magahi (मगही)",
+      "phoneticAudioText": "माथा में बहुत जोर से चकरा आ रहल हे आ आँखी के आगे अन्हरिया छा रहल हे।",
+      "transcriptionHi": "सिर में बहुत जोर से चक्कर आ रहा है और आँखों के आगे अंधेरा छा रहा है।",
+      "transcriptionEn": "Feeling severe vertigo/dizziness and vision is blacking out.",
+      "extractedEntities": {
+        "anatomicalLoci": ["LOCUS-HEAD-TEMPORAL"],
+        "durationHours": 3,
+        "severityScore": 8,
+        "accompanyingSymptoms": ["Presyncope", "Visual blurring", "Vertigo"]
+      }
+    }
+  ]
+}

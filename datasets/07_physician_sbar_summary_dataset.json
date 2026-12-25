@@ -1,0 +1,53 @@
+{
+  "datasetMetadata": {
+    "featureId": "07_physician_summary_sbar",
+    "featureName": "Physician-Ready 15-Second SBAR Handover & SOAP Diagnostic Summaries",
+    "version": "2.9.0",
+    "standard": "SBAR (Situation, Background, Assessment, Recommendation) & SOAP (Subjective, Objective, Assessment, Plan)",
+    "description": "Structured medical executive summaries generated for on-duty casualty physicians, enabling instant 15-second comprehension, differential diagnostic probabilities, and printable QR-linked clinical slips."
+  },
+  "sbarSummaries": [
+    {
+      "summaryId": "SBAR-PAT-90821-2026",
+      "patientId": "PAT-90821",
+      "patientName": "Rajesh Kumar Verma",
+      "age": 52,
+      "gender": "Male",
+      "chiefComplaintHi": "छाती में तेज भारीपन, जलन और सांस फूलने की समस्या (2 दिन)",
+      "chiefComplaintEn": "Severe retrosternal tightness, burning & exertional dyspnea (2 days)",
+      "sbar": {
+        "situation": "52-year-old male hypertensive diabetic presenting to triage kiosk with 48-hour worsening substernal chest heaviness radiating to left shoulder, accompanied by diaphoresis and exertional shortness of breath.",
+        "background": "Known history of Type 2 Diabetes Mellitus (HbA1c 7.8%) and Essential Hypertension for 2.5 years on Telmisartan 40mg + Metformin 500mg BD. Status post laparoscopic cholecystectomy in 2025. Vihara: Chronic late-night sleep deprivation (after 1:30 AM).",
+        "assessment": {
+          "primaryImpression": "Acute Coronary Syndrome (Unstable Angina / Non-STEMI) vs. Severe Acid Dyspepsia with Hypertensive Urgency.",
+          "differentialDiagnoses": [
+            { "condition": "Acute Coronary Syndrome (Unstable Angina)", "probabilityPercent": 68, "icd10": "I20.0" },
+            { "condition": "Gastroesophageal Reflux Disease with Esophageal Spasm", "probabilityPercent": 22, "icd10": "K21.9" },
+            { "condition": "Hypertensive Urgency with Myocardial Strain", "probabilityPercent": 10, "icd10": "I10" }
+          ],
+          "triageTier": "EMERGENT_LEVEL_2",
+          "currentVitals": {
+            "bp": "162/98 mmHg (Elevated)",
+            "pulse": "94 bpm (Sinus Tachycardia)",
+            "spo2": "96% on room air",
+            "respiratoryRate": "22 breaths/min"
+          }
+        },
+        "recommendation": [
+          "STAT 12-Lead ECG within 5 minutes of arrival in casualty.",
+          "Quantitative High-Sensitivity Cardiac Troponin-I (hs-cTnI) at 0h and 3h.",
+          "Check Fasting / Random Blood Sugar and Serum Electrolytes.",
+          "Keep Sublingual Glyceryl Trinitrate (0.5 mg) on standby if SBP > 110 mmHg.",
+          "Administer Dispersible Aspirin 300mg orally once ECG baseline is acquired."
+        ]
+      },
+      "soapNote": {
+        "subjective": "Patient describes a crushing sensation over mid-chest that worsened after walking up the stairs this morning. Denies hemoptysis, syncope, or fever.",
+        "objective": "Anxious, mildly diaphoretic. Chest clear on auscultation, S1/S2 audible, no audible gallop or murmur. Abdomen soft, no epigastric guarding.",
+        "assessment": "High clinical pre-test probability for acute ischemic cardiac event in a high-risk diabetic patient.",
+        "plan": "Immediate cardiology consultation, Bedside ECG, cardiac biomarkers, serial vitals monitoring in HDU."
+      },
+      "audioHandoverNarration": "Dr. Banerjee, this is a 52-year-old male with diabetes and hypertension presenting with 48 hours of retrosternal pressure radiating to the left shoulder with diaphoresis. BP is elevated at 162 over 98. Urgent 12-lead ECG and Troponin I ordered."
+    }
+  ]
+}
